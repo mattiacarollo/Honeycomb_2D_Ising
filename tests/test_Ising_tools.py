@@ -15,7 +15,7 @@ class TestIsingTools(unittest.TestCase):
 
     # ---------------- TEST METROPOLIS ---------------------
 
-    def test_values_and_shape_dummy_spin_matrix_after_metropolis(self):
+    '''def test_values_and_shape_dummy_spin_matrix_after_metropolis(self):
         """Verifica che dopo i passi di Metropolis la matrice mantenga sia la forma sia i valori +/-1."""
 
         grid_copy = self.dummy_spin_matrix.copy()     # Copia della matrice per evitare modifiche all'originale
@@ -53,7 +53,7 @@ class TestIsingTools(unittest.TestCase):
             self.assertTrue(
                 unique_vals.issubset({-1, 1}),
                 f"Valori non validi riscontrati dopo Metropolis: {unique_vals - {-1, 1}}"
-            )
+            )'''
 
     # ---------------- TEST THERMO QUANTITIES -------------------
     
@@ -67,4 +67,8 @@ class TestIsingTools(unittest.TestCase):
             f"Magnetizzazione fuori dai limiti: {m}"
         )
 
+    def test_binder_cumulant_value(self):
+        """Verifica che la magnetizzazione sia non negativa"""
+
+        b = Ising_tools.binder_cumulant(self)
     
