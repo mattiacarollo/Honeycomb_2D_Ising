@@ -61,7 +61,6 @@ class TestIsingTools(unittest.TestCase):
         """Verifica che la magnetizzazione sia compresa tra -1 e 1."""
         
         m = Ising_tools.magnetization(self.dummy_spin_matrix)
-        
         self.assertTrue(
             -1 <= m <= 1,
             f"Magnetizzazione fuori dai limiti: {m}"
@@ -70,5 +69,9 @@ class TestIsingTools(unittest.TestCase):
     def test_binder_cumulant_value(self):
         """Verifica che la magnetizzazione sia non negativa"""
 
-        b = Ising_tools.binder_cumulant(self)
+        bc = Ising_tools.binder_cumulant(self)
+        self.assertTrue(
+                    -1 <= m <= 1,
+                    f"Magnetizzazione fuori dai limiti: {bc}"
+                )
     
