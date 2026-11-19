@@ -1,9 +1,25 @@
 import numpy as np
 from numba import njit
 
+# --------------------------- INPUT READING -------------------------
+
+# Reads lattice geometry, inverse temperature (beta) and lattice size (L) from the file name
+def read_sim_info(file_path):
+    # file name has to be written like "ising_triangular_b0.6_L30_.txt"
+    file_name = file_path.split("\\")[-1]
+
+    name_split = file_name.split("_")
+    lattice = name_split[1]
+    beta = float(name_split[2][1:])     # skips "b"
+    L = int(name_split[3][1:])          # skips "L"
+    sim_info = {"lattice": lattice,
+                      "beta": beta,
+                      "L": L}
+    return sim_info
+
 # --------------------------- METROPOLIS ALGORITHM ------------------
 
-'''def metropolis(spin_matrix, T):
+def metropolis(spin_matrix, T):
     L = spin_matrix.shape[0]     # size of the (square) spin matrix
 
     rand_i = np.random.randint(0, L)
@@ -51,7 +67,7 @@ def metropolis_parallel(spin_matrix, T, n_steps):
         dE = 2 * rand_spin * neighbours_sum
 
         if dE <= 0 or np.random.rand() < np.exp(-dE / T):
-            spin_matrix[rand_i, rand_j] *= -1'''
+            spin_matrix[rand_i, rand_j] *= -1
 
 # -------------------------- THERMODINAMIC QUANTITIES ------------------
 

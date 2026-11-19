@@ -3,6 +3,30 @@ Ising_tools
 
 Description of the functions implemented in the module `Ising_tools.py` for simulating the 2D Ising model on a honeycomb lattice.
 
+.. py:function:: read_sim_info(file_path: str)
+
+   Reads lattice geometry, inverse temperature (beta) and lattice size (L) from the file name and writes them inside a dictionary.
+
+   :param file_path: path to the file
+   :type file_path: str
+   :returns: dictionary containing lattice geometry, inverse temperature and lattice size
+   :rtype: dict
+
+   **Example:**
+
+   .. code-block:: python
+
+      import numpy as np
+      from Ising_tools import metropolis
+
+      # Selezione del file
+      file_name = "ising_triangular_b0.6_L30_.txt"
+      
+      # Estrazione informazioni
+      sim_info = read_sim_info(file_name)
+
+----
+
 .. py:function:: metropolis(spin_matrix: numpy.ndarray, T: float)
 
    Executes a single step of the Metropolis algorithm for the 2D Ising model on a honeycomb lattice and updates the spin matrix.
@@ -60,6 +84,8 @@ Description of the functions implemented in the module `Ising_tools.py` for simu
 
       # Matrice aggiornata
       new_state = spin_grid
+
+----
 
 .. py:function:: magnetization(spin_matrix: numpy.ndarray)
 
