@@ -3,7 +3,7 @@ from numba import njit
 
 # --------------------------- METROPOLIS ALGORITHM ------------------
 
-def metropolis(spin_matrix, T):
+'''def metropolis(spin_matrix, T):
     L = spin_matrix.shape[0]     # size of the (square) spin matrix
 
     rand_i = np.random.randint(0, L)
@@ -51,7 +51,7 @@ def metropolis_parallel(spin_matrix, T, n_steps):
         dE = 2 * rand_spin * neighbours_sum
 
         if dE <= 0 or np.random.rand() < np.exp(-dE / T):
-            spin_matrix[rand_i, rand_j] *= -1
+            spin_matrix[rand_i, rand_j] *= -1'''
 
 # -------------------------- THERMODINAMIC QUANTITIES ------------------
 
